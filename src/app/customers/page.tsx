@@ -23,6 +23,7 @@ export default function CustomersPage() {
     try {
       const params = search ? `?search=${encodeURIComponent(search)}` : "";
       const res = await fetch(`/api/customers${params}`);
+      if (!res.ok) throw new Error("API error");
       const data = await res.json();
       setCustomers(data);
     } catch {
