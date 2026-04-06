@@ -60,9 +60,7 @@ export default function CustomerModal({
     setError("");
 
     try {
-      const url = isEdit
-        ? `/api/customers/${customer!.id}`
-        : "/api/customers";
+      const url = isEdit ? `/api/customers/${customer!.id}` : "/api/customers";
       const method = isEdit ? "PUT" : "POST";
 
       const res = await fetch(url, {
@@ -86,83 +84,104 @@ export default function CustomerModal({
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl w-full max-w-lg">
-        <div className="px-6 py-4 border-b border-gray-200">
-          <h2 className="text-lg font-semibold text-gray-900">
+    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+      <div className="bg-cb-block rounded-lg shadow-xl w-full max-w-lg overflow-hidden">
+        {/* Modal Header - Themed */}
+        <div className="bg-cb-primary px-6 py-4 flex items-center justify-between">
+          <h2 className="text-base font-semibold text-white m-0">
             {isEdit ? "顧客情報を編集" : "新規顧客を登録"}
           </h2>
+          <button
+            onClick={onClose}
+            className="text-white/70 hover:text-white transition-colors"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
+
         <form onSubmit={handleSubmit}>
-          <div className="px-6 py-4 space-y-4">
+          <div className="px-6 py-5 space-y-4">
             {error && (
-              <div className="bg-red-50 text-red-700 px-4 py-2 rounded text-sm">
+              <div className="bg-[#fceaea] border border-cb-danger/20 text-cb-danger rounded px-4 py-2.5 text-sm font-medium flex items-center gap-2">
+                <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
                 {error}
               </div>
             )}
+
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                顧客名 <span className="text-red-500">*</span>
+              <label className="block text-sm font-semibold text-cb-heading mb-1.5">
+                顧客名 <span className="text-cb-danger">*</span>
               </label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full border border-cb-input-border rounded px-3 py-2 text-sm text-cb-text placeholder:text-cb-text-light focus:outline-none focus:border-[#7fb4ea] focus:ring-2 focus:ring-cb-primary/20 transition-all"
                 placeholder="例：株式会社○○"
+                autoFocus
               />
             </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                電話番号
-              </label>
-              <input
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                placeholder="例：03-1234-5678"
-              />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-semibold text-cb-heading mb-1.5">
+                  電話番号
+                </label>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full border border-cb-input-border rounded px-3 py-2 text-sm text-cb-text placeholder:text-cb-text-light focus:outline-none focus:border-[#7fb4ea] focus:ring-2 focus:ring-cb-primary/20 transition-all"
+                  placeholder="例：03-1234-5678"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-cb-heading mb-1.5">
+                  メールアドレス
+                </label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full border border-cb-input-border rounded px-3 py-2 text-sm text-cb-text placeholder:text-cb-text-light focus:outline-none focus:border-[#7fb4ea] focus:ring-2 focus:ring-cb-primary/20 transition-all"
+                  placeholder="例：info@example.com"
+                />
+              </div>
             </div>
+
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                メールアドレス
-              </label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                placeholder="例：info@example.com"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-semibold text-cb-heading mb-1.5">
                 メモ
               </label>
               <textarea
                 value={memo}
                 onChange={(e) => setMemo(e.target.value)}
                 rows={3}
-                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full border border-cb-input-border rounded px-3 py-2 text-sm text-cb-text placeholder:text-cb-text-light focus:outline-none focus:border-[#7fb4ea] focus:ring-2 focus:ring-cb-primary/20 transition-all resize-none"
                 placeholder="顧客に関するメモを入力"
               />
             </div>
           </div>
-          <div className="px-6 py-4 border-t border-gray-200 flex justify-end gap-3">
+
+          {/* Modal Footer */}
+          <div className="px-6 py-4 bg-cb-block-header border-t border-cb-border flex justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md hover:bg-gray-50"
+              className="px-4 py-2 text-sm font-semibold text-cb-muted bg-[#ebedef] rounded hover:bg-[#dcdfe3] transition-all"
             >
               キャンセル
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 disabled:opacity-50"
+              className="px-4 py-2 text-sm font-semibold text-white bg-cb-primary rounded hover:bg-cb-primary-dark disabled:opacity-50 transition-all"
             >
-              {saving ? "保存中..." : "保存"}
+              {saving ? "保存中..." : isEdit ? "更新する" : "登録する"}
             </button>
           </div>
         </form>

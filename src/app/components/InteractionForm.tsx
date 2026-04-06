@@ -14,6 +14,7 @@ export default function InteractionForm({ customerId, onSaved }: Props) {
   const [staffName, setStaffName] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -28,6 +29,7 @@ export default function InteractionForm({ customerId, onSaved }: Props) {
 
     setSaving(true);
     setError("");
+    setSuccess(false);
 
     try {
       const res = await fetch("/api/interactions", {
@@ -44,6 +46,8 @@ export default function InteractionForm({ customerId, onSaved }: Props) {
       setContent("");
       setStaffName("");
       setDate(new Date().toISOString().split("T")[0]);
+      setSuccess(true);
+      setTimeout(() => setSuccess(false), 3000);
       onSaved();
     } catch (err) {
       setError(err instanceof Error ? err.message : "保存に失敗しました");
@@ -53,59 +57,72 @@ export default function InteractionForm({ customerId, onSaved }: Props) {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-gray-50 border border-gray-200 rounded-lg p-4 space-y-3"
-    >
-      <h3 className="text-sm font-semibold text-gray-700">対応履歴を追加</h3>
+    <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <div className="bg-red-50 text-red-700 px-3 py-2 rounded text-sm">
+        <div className="bg-[#fceaea] border border-cb-danger/20 text-cb-danger rounded px-3 py-2 text-sm font-medium flex items-center gap-2">
+          <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
           {error}
         </div>
       )}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {success && (
+        <div className="bg-[#edf5e0] border border-cb-success/20 text-cb-success-dark rounded px-3 py-2 text-sm font-medium flex items-center gap-2">
+          <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+          </svg>
+          対応履歴を追加しました
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-600 mb-1">
+          <label className="block text-sm font-semibold text-cb-heading mb-1.5">
             日付
           </label>
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full border border-cb-input-border rounded px-3 py-2 text-sm text-cb-text focus:outline-none focus:border-[#7fb4ea] focus:ring-2 focus:ring-cb-primary/20 transition-all"
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-600 mb-1">
-            担当者 <span className="text-red-500">*</span>
+          <label className="block text-sm font-semibold text-cb-heading mb-1.5">
+            担当者 <span className="text-cb-danger">*</span>
           </label>
           <input
             type="text"
             value={staffName}
             onChange={(e) => setStaffName(e.target.value)}
-            className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full border border-cb-input-border rounded px-3 py-2 text-sm text-cb-text placeholder:text-cb-text-light focus:outline-none focus:border-[#7fb4ea] focus:ring-2 focus:ring-cb-primary/20 transition-all"
             placeholder="例：田中"
           />
         </div>
       </div>
+
       <div>
-        <label className="block text-sm font-medium text-gray-600 mb-1">
-          対応内容 <span className="text-red-500">*</span>
+        <label className="block text-sm font-semibold text-cb-heading mb-1.5">
+          対応内容 <span className="text-cb-danger">*</span>
         </label>
         <textarea
           value={content}
           onChange={(e) => setContent(e.target.value)}
           rows={3}
-          className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full border border-cb-input-border rounded px-3 py-2 text-sm text-cb-text placeholder:text-cb-text-light focus:outline-none focus:border-[#7fb4ea] focus:ring-2 focus:ring-cb-primary/20 transition-all resize-none"
           placeholder="対応内容を入力してください"
         />
       </div>
+
       <div className="flex justify-end">
         <button
           type="submit"
           disabled={saving}
-          className="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-md hover:bg-green-700 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-cb-success rounded hover:bg-cb-success-dark disabled:opacity-50 transition-all duration-150"
         >
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+          </svg>
           {saving ? "保存中..." : "履歴を追加"}
         </button>
       </div>
