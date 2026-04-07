@@ -59,6 +59,9 @@ export const prismaMock = {
             .slice(0, args.include.interactions.take || undefined),
         }));
       }
+      if (args?.take) {
+        result = result.slice(0, args.take);
+      }
       return result;
     }),
     findUnique: vi.fn(async (args: any) => {
